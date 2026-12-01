@@ -1,0 +1,8 @@
+node_modules/
+.openminion/
+.env
+*.priv
+secrets/
+.DS_Store
+docs/data/local-store.json
+docs/data/local-log.json

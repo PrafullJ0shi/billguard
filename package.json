@@ -1,0 +1,16 @@
+{
+  "name": "billguard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A private bill-check agent. Yes or no only. Terminal 3 testnet when a key exists.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/logic.test.js",
+    "start": "node scripts/serve.js",
+    "status": "node src/agent.js status"
+  },
+  "dependencies": {
+    "@terminal3/t3n-sdk": "5.44.1"
+  }
+}
