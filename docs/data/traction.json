@@ -1,0 +1,11 @@
+{
+  "fetched_at": "2026-12-01T08:31:42.598Z",
+  "live_t3_connected": false,
+  "live_unique_dids": 0,
+  "live_credits_consumed": null,
+  "live_credits_note": "No live Terminal 3 session has been recorded. These figures are not traction.",
+  "local_mock_events": 0,
+  "local_mock_unique_dids": 0,
+  "local_mock_note": "Local mock activity is for tests and the demo page only. It does not count as unique DID credit consumption on Terminal 3.",
+  "key_present": false
+}

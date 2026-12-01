@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "unpaid": true,
+    "amount_at_least_cents": 10000,
+    "due_on_or_before": "2026-12-31",
+    "category_is": "invoice"
+  }
+}
