@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>billguard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <h1>billguard</h1>
+    <p class="lead">A private bill-check agent on the Terminal 3 Developer Platform path. Store a short bill record. Ask only yes/no questions. The agent never returns the amount or the due date.</p>
+
+    <h2>Try a local check</h2>
+    <p>This page runs the same rules as the repository tests, in your browser. It does not call Terminal 3 and it is not traction.</p>
+    <form id="form">
+      <fieldset>
+        <legend>Bill record (kept in this page only)</legend>
+        <label>Amount, cents <input name="amount_cents" type="number" min="0" step="1" value="12500" required></label>
+        <label>Currency <input name="currency" value="USD" maxlength="3" required></label>
+        <label>Due on <input name="due_on" type="date" value="2026-12-15" required></label>
+        <label>Status
+          <select name="status">
+            <option value="unpaid" selected>unpaid</option>
+            <option value="paid">paid</option>
+          </select>
+        </label>
+        <label>Category
+          <select name="category">
+            <option value="invoice" selected>invoice</option>
+            <option value="rent">rent</option>
+            <option value="utilities">utilities</option>
+            <option value="tax">tax</option>
+            <option value="other">other</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Questions</legend>
+        <label><input type="checkbox" name="unpaid" checked> Is it unpaid?</label>
+        <label>Amount at least, cents <input name="amount_at_least_cents" type="number" min="0" step="1" value="10000"></label>
+        <label>Due on or before <input name="due_on_or_before" type="date" value="2026-12-31"></label>
+        <label>Category is
+          <select name="category_is">
+            <option value="">(skip)</option>
+            <option value="invoice" selected>invoice</option>
+            <option value="rent">rent</option>
+            <option value="utilities">utilities</option>
+            <option value="tax">tax</option>
+            <option value="other">other</option>
+          </select>
+        </label>
+      </fieldset>
+      <button type="submit">Ask</button>
+    </form>
+    <pre id="out" class="out" hidden></pre>
+
+    <h2>Traction dashboard</h2>
+    <p>Official judging is about 80% traction, measured by Terminal 3 credits consumed across unique DIDs, plus a dashboard or other proof. The figures below are from <code>docs/data/traction.json</code>. Live unique DIDs are zero until a testnet session is recorded. Local mock events are not traction.</p>
+    <dl id="dash" class="dash"></dl>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
